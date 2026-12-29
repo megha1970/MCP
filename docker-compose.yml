@@ -1,0 +1,33 @@
+services:
+  redis:
+    image: redis:7-alpine
+
+  backend:
+    build: .
+    command: python -m backend
+    environment:
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_REDIS_URL: redis://redis:6379/0
+      BACKEND_JWT_SECRET: ${BACKEND_JWT_SECRET:-dev-only-insecure-secret-change-me-in-any-real-env}
+    ports: ["4200:4200"]
+    depends_on: [redis]
+
+  # Two gateway replicas sharing one backend and one Redis: select an org on one,
+  # and the other picks it up (the lock lives in Redis, keyed by user).
+  gateway-a:
+    build: .
+    command: python -m gateway
+    environment: &gw
+      GATEWAY_API_URL: http://backend:4200
+      GATEWAY_TRANSPORT: streamable-http
+      GATEWAY_HTTP_HOST: 0.0.0.0
+      GATEWAY_HTTP_PORT: 8080
+    ports: ["8080:8080"]
+    depends_on: [backend]
+
+  gateway-b:
+    build: .
+    command: python -m gateway
+    environment: *gw
+    ports: ["8081:8080"]
+    depends_on: [backend]

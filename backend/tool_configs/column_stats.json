@@ -1,0 +1,11 @@
+{
+  "name": "column_stats",
+  "description": "Aggregate statistics (null rate, distinct count, min/max/mean for numbers) for up to 10 columns.",
+  "product": "catalog",
+  "source": "catalog.column_stats",
+  "params": {
+    "dataset": {"type": "string", "required": true},
+    "columns": {"type": "array", "required": true, "max_items": 10}
+  },
+  "response_fields": ["column", "type", "null_rate", "distinct_count", "min", "max", "mean", "note"]
+}

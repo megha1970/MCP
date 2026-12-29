@@ -1,0 +1,8 @@
+{
+  "name": "list_datasets",
+  "description": "List the datasets in the selected org with row counts and how many columns hold PII.",
+  "product": "catalog",
+  "source": "catalog.list_datasets",
+  "params": {},
+  "response_fields": ["dataset", "row_count", "column_count", "pii_column_count", "updated_at"]
+}

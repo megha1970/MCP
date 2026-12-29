@@ -1,0 +1,11 @@
+{
+  "name": "pipeline_health",
+  "description": "Health verdict per data pipeline, worst first, with the reasons behind each verdict.",
+  "product": "pipelines",
+  "source": "pipelines.health",
+  "params": {
+    "status": {"type": "string", "enum": ["healthy", "degraded", "failing", "unknown"]},
+    "limit": {"type": "integer", "default": 50, "min": 1, "max": 100}
+  },
+  "response_fields": ["id", "name", "schedule_hours", "verdict", "reasons", "last_run_at", "avg_duration_min"]
+}

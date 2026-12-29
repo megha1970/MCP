@@ -1,0 +1,11 @@
+{
+  "name": "describe_dataset",
+  "description": "Column names, types and PII flags for one dataset.",
+  "product": "catalog",
+  "source": "catalog.describe_dataset",
+  "params": {
+    "dataset": {"type": "string", "required": true},
+    "pii_only": {"type": "boolean", "default": false}
+  },
+  "response_fields": ["name", "type", "pii"]
+}

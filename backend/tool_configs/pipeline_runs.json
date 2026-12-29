@@ -1,0 +1,11 @@
+{
+  "name": "pipeline_runs",
+  "description": "Recent runs of one pipeline, newest first.",
+  "product": "pipelines",
+  "source": "pipelines.runs",
+  "params": {
+    "pipeline_id": {"type": "string", "required": true},
+    "limit": {"type": "integer", "default": 10, "min": 1, "max": 50}
+  },
+  "response_fields": ["started_at", "duration_min", "status", "rows_out"]
+}
